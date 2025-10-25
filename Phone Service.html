@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Parts Shop</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f7f8fb; margin:0; }
+        header { background:#fff; padding:20px; text-align:center; font-weight:bold; color:#0b84ff; border-bottom:1px solid #e5e7eb; }
+        main { padding:20px; max-width:1200px; margin:auto; }
+        .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
+        .card { background:#fff; padding:12px; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,0.1); display:flex; flex-direction:column; align-items:center; }
+        .thumb { height:140px; width:100%; background:#eef6ff; display:flex; align-items:center; justify-content:center; border-radius:10px; }
+        .thumb img { max-height:100%; max-width:100%; border-radius:10px; }
+        .name { margin-top:10px; font-weight:bold; color:#333; text-align:center; }
+        .price { color:#0b84ff; font-weight:bold; margin-top:5px; }
+        footer { text-align:center; padding:16px; color:#888; font-size:14px; border-top:1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+    <header>Partly — Phone Parts Shop</header>
+    <main>
+        <div class="grid"></div>
+    </main>
+    <footer>© 2025 Partly — Static Phone Parts Catalog</footer>
+
+    <script>
+        const products = [
+            {img:'https://www.vopmart.com/media/catalog/product/cache/ee14c5ab36c97d39d331f867fa3bee63/p/a/pa1014838.jpg', name:'iPhone X Original', price:65},
+            {img:'https://image.made-in-china.com/155f0j00VwTtoQvGJyui/Gx-Soft-OLED-LCD-Touch-Screen-for-iPhone-X-Display.webp', name:'iPhone X GX', price:25},
+            {img:'https://www.mytrendyphone.eu/images/iPhone-X-OEM-LCD-Display-Original-Quality-Black-09012018-01-p.webp', name:'iPhone X Copy', price:40},
+            {img:'https://www.mytrendyphone.eu/images/iPhone-XS-OEM-LCD-Display-Original-Quality-Black-19042019-1.webp', name:'iPhone Xs Original', price:35},
+            {img:'https://images.platoyo.com/v7/_letzshop_production_img_/dc1694a8aef950f2525f54bad9b73405.png?q=75&width=1500&height=1500&func=bound&org_if_sml=1&force_format=webp%2Cjpeg', name:'iPhone Xs GX', price:18},
+            {img:'https://i37.psgsm.net/all-spares.com/p/886890/480/lcd-iphone-xs-black-with-touchscreen-with-frame-tft-copy-original-lcd-original-glass-original-flat-cable-original-touchscreen-new.webp?e9873ddf1798eb939081e8d553a16242', name:'iPhone Xs Copy', price:22},
+            {img:'https://screenshelf.ie/cdn/shop/products/iPhone-XS-OEM-LCD-Display-Original-Quality-Black-19042019-1-p_aa274157-aff2-4e56-9117-b4e35bb2d67d.jpg?v=1624219003&width=823', name:'iPhone Xs Max Original', price:38},
+            {img:'https://5.imimg.com/data5/SELLER/Default/2022/1/CU/GW/BB/15453509/iphone-xsmax-gx-display-or-oled-1000x1000.jpg', name:'iPhone Xs Max GX', price:70},
+            {img:'https://i05.psgsm.net/all-spares.com/p/890139/480/lcd-iphone-xs-max-black-with-touchscreen-with-frame-oled-copy-copy-lcd-copy-glass-copy-flat-cable-copy-touchscreen-gx-oem-soft.webp?159ea50410a267766393b10c6c502b9e', name:'iPhone Xs Max Copy', price:28},
+            {img:'https://via.placeholder.com/150?text=Galaxy+S10+Camera', name:'iPhone 11 Original', price:45},
+            {img:'https://via.placeholder.com/150?text=Redmi+Note+9', name:'iPhone 11 GX', price:37},
+            {img:'https://via.placeholder.com/150?text=Oppo+A7', name:'iPhone 11 Copy', price:20},
+            {img:'https://via.placeholder.com/150?text=Vivo+Y20', name:'iPhone 11 Pro Max Original', price:24},
+            {img:'https://via.placeholder.com/150?text=Pixel+4', name:'iPhone 11 Pro Max GX', price:40},
+            {img:'https://via.placeholder.com/150?text=iPhone+13+Display', name:'iPhone 11 Pro Max Copy', price:75},
+            {img:'https://via.placeholder.com/150?text=iPhone+13+Battery', name:'iPhone 12 Original', price:30},
+            {img:'https://via.placeholder.com/150?text=Galaxy+S20+Camera', name:'iPhone 12 GX', price:50},
+            {img:'https://via.placeholder.com/150?text=Redmi+Note+10', name:'iPhone 12 Copy', price:40},
+            {img:'https://via.placeholder.com/150?text=Oppo+A9', name:'iPhone 12 Pro Max Original', price:22},
+            {img:'https://via.placeholder.com/150?text=Vivo+V20', name:'iPhone 12 Pro Max GX', price:25},
+            {img:'https://via.placeholder.com/150?text=Pixel+5', name:'iPhone 12 Pro Max Copy', price:45},
+            {img:'https://via.placeholder.com/150?text=iPhone+14+Display', name:'iPhone 13 Original', price:80},
+            {img:'https://via.placeholder.com/150?text=iPhone+14+Battery', name:'iPhone 13 GX', price:32},
+            {img:'https://via.placeholder.com/150?text=Galaxy+S21+Camera', name:'iPhone 13 Copy', price:55},
+            {img:'https://via.placeholder.com/150?text=Redmi+Note+11', name:'Redmi Note 11 Display', price:42},
+            {img:'https://via.placeholder.com/150?text=Oppo+A15', name:'Oppo A15 Charging Port', price:23},
+            {img:'https://via.placeholder.com/150?text=Vivo+V21', name:'Vivo V21 Battery', price:27},
+            {img:'https://via.placeholder.com/150?text=Pixel+6', name:'Pixel 6 Camera', price:50},
+            {img:'https://via.placeholder.com/150?text=iPhone+8+Display', name:'iPhone 8 Display', price:60},
+            {img:'https://via.placeholder.com/150?text=iPhone+8+Battery', name:'iPhone 8 Battery', price:23},
+            {img:'https://via.placeholder.com/150?text=Galaxy+S8+Camera', name:'Galaxy S8 Camera', price:38},
+            {img:'https://via.placeholder.com/150?text=Redmi+9+Display', name:'Redmi 9 Display', price:33},
+            {img:'https://via.placeholder.com/150?text=Oppo+A12', name:'Oppo A12 Charging Port', price:19},
+            {img:'https://via.placeholder.com/150?text=Vivo+Y12', name:'Vivo Y12 Battery', price:21},
+            {img:'https://via.placeholder.com/150?text=Pixel+2', name:'Pixel 2 Camera', price:36},
+            {img:'https://via.placeholder.com/150?text=iPhone+7+Display', name:'iPhone 7 Display', price:55},
+            {img:'https://via.placeholder.com/150?text=iPhone+7+Battery', name:'iPhone 7 Battery', price:20},
+            {img:'https://via.placeholder.com/150?text=Galaxy+S7+Camera', name:'Galaxy S7 Camera', price:35},
+            {img:'https://via.placeholder.com/150?text=Redmi+Note+7', name:'Redmi Note 7 Display', price:32},
+            {img:'https://via.placeholder.com/150?text=Oppo+A3', name:'Oppo A3 Charging Port', price:17},
+            {img:'https://via.placeholder.com/150?text=Vivo+Y15', name:'Vivo Y15 Battery', price:19},
+            {img:'https://via.placeholder.com/150?text=Pixel+XL', name:'Pixel XL Camera', price:34},
+            {img:'https://via.placeholder.com/150?text=iPhone+6+Display', name:'iPhone 6 Display', price:50},
+            {img:'https://via.placeholder.com/150?text=iPhone+6+Battery', name:'iPhone 6 Battery', price:18},
+            {img:'https://via.placeholder.com/150?text=Galaxy+S6+Camera', name:'Galaxy S6 Camera', price:30}
+        ];
+
+        const grid = document.querySelector('.grid');
+
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="thumb">
+                    <img src="${p.img}" alt="${p.name}">
+                </div>
+                <div class="name">${p.name}</div>
+                <div class="price">$${p.price}</div>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
